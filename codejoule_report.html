@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CodeJoule Report — sample_pandas_wasteful.py</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 28px; background: #f8fafc; color: #0f172a; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { background: #1b365d; color: #fff; padding: 22px 26px; border-radius: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { margin: 0 0 4px 0; font-size: 24px; letter-spacing: 0.2px; }
+  header p { margin: 0; font-size: 13px; opacity: 0.88; }
+  .score-pill { background: #fff; color: #b91c1c; border-radius: 10px; padding: 10px 18px; text-align: center; min-width: 130px; }
+  .score-pill .num { font-size: 28px; font-weight: 800; line-height: 1; }
+  .score-pill .lbl { font-size: 11px; font-weight: 700; margin-top: 4px; letter-spacing: 0.5px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin-bottom: 16px; }
+  h2 { margin: 0 0 12px 0; font-size: 16px; color: #1b365d; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+  .stat .label { font-size: 11.5px; color: #475569; margin-bottom: 4px; }
+  .stat .val { font-size: 21px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #f1f5f9; color: #1e293b; font-size: 12px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .muted { color: #475569; font-size: 12px; }
+  .snippet { background: #0f172a; color: #e2e8f0; padding: 6px 8px; border-radius: 6px; font-size: 11.5px; overflow-x: auto; margin: 6px 0 0 0; }
+  .clean-box { background: #dcfce7; color: #166534; padding: 14px 16px; border-radius: 8px; font-weight: 600; }
+  footer { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CodeJoule — Pre-Run Energy-Waste Report</h1>
+      <p>Target: C:\Users\KRISH PATEL\OneDrive\Desktop\HSI\hsi\CodeJoule\sample_pandas_wasteful.py &nbsp;&middot;&nbsp; Generated: 2026-12-31 01:13 &nbsp;&middot;&nbsp; Static AST Analysis (100% Offline)</p>
+    </div>
+    <div class="score-pill">
+      <div class="num">90/100</div>
+      <div class="lbl">HIGH WASTE</div>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Summary &amp; Indicative India-Grid Impact</h2>
+    <div class="grid">
+      <div class="stat"><div class="label">Findings (H / M / L)</div><div class="val">3 / 1 / 2</div></div>
+      <div class="stat"><div class="label">Est. Extra CPU / Run</div><div class="val">63.0 s</div></div>
+      <div class="stat"><div class="label">Est. CO&#8322; / 500 Runs</div><div class="val">0.2193 kg</div></div>
+      <div class="stat"><div class="label">Est. Power Cost / 500 Runs</div><div class="val">&#8377;2.45</div></div>
+    </div>
+    <p class="muted" style="margin:10px 0 0 0;">
+      <strong>Methodology note:</strong> Energy, CO&#8322;, and INR figures are heuristic pre-run estimates based on 35.0 W active draw,
+      India grid factor 0.716 kg CO&#8322;/kWh, and &#8377;8.0/kWh tariff. For post-run hardware measurements, pair with CodeCarbon or Eco2AI.
+    </p>
+  </section>
+
+  
+
+  <section class="card">
+    <h2>Detected Anti-Patterns (6)</h2>
+    
+        <table>
+          <thead>
+            <tr><th>Severity</th><th>Rule</th><th>Location</th><th>Issue Detected</th><th>Recommended Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge" style="background:#fee2e2;color:#991b1b">HIGH</span></td>
+              <td><code>CJ003</code></td>
+              <td>sample_pandas_wasteful.py:10</td>
+              <td>
+                <strong>Repeated I/O Call (read_csv()) in Loop</strong><br/>
+                <span class="muted">Calling `read_csv()` inside a loop triggers repeated disk reads, parsing overhead, and wasted energy.</span>
+                <pre class="snippet">chunk = pd.read_csv(path)                       # CJ003: I/O inside loop</pre>
+              </td>
+              <td>Load datasets once before the loop or cache parsed files in memory across iterations.</td>
+            </tr>
+            <tr>
+              <td><span class="badge" style="background:#e0f2fe;color:#075985">LOW</span></td>
+              <td><code>CJ007</code></td>
+              <td>sample_pandas_wasteful.py:11</td>
+              <td>
+                <strong>Repeated .copy() Inside Loop</strong><br/>
+                <span class="muted">Cloning objects/DataFrames inside a loop multiplies memory allocations and garbage-collection overhead.</span>
+                <pre class="snippet">working = chunk.copy()                          # CJ007: redundant .copy() in loop</pre>
+              </td>
+              <td>Move `.copy()` outside the loop or operate on slices/views directly where safe.</td>
+            </tr>
+            <tr>
+              <td><span class="badge" style="background:#fee2e2;color:#991b1b">HIGH</span></td>
+              <td><code>CJ002</code></td>
+              <td>sample_pandas_wasteful.py:12</td>
+              <td>
+                <strong>Repeated DataFrame concat() in Loop</strong><br/>
+                <span class="muted">Calling `concat()` inside a loop copies the entire structure repeatedly (quadratic time and RAM waste).</span>
+                <pre class="snippet">all_data = pd.concat([all_data, working])       # CJ002: repeated concat in loop</pre>
+              </td>
+              <td>Append chunks/rows to a Python list inside the loop, then call `pd.concat(chunks, ignore_index=True)` once after.</td>
+            </tr>
+            <tr>
+              <td><span class="badge" style="background:#fee2e2;color:#991b1b">HIGH</span></td>
+              <td><code>CJ001</code></td>
+              <td>sample_pandas_wasteful.py:15</td>
+              <td>
+                <strong>Row-wise Pandas Iteration (.iterrows())</strong><br/>
+                <span class="muted">Calling `.iterrows()` executes slow Python-level per-row iteration with heavy object overhead.</span>
+                <pre class="snippet">for idx, row in all_data.iterrows():                # CJ001: slow row-wise iterrows()</pre>
+              </td>
+              <td>Replace with vectorized Pandas/NumPy column operations (e.g., df[&#x27;total&#x27;] = df[&#x27;a&#x27;] * df[&#x27;b&#x27;]) or np.where().</td>
+            </tr>
+            <tr>
+              <td><span class="badge" style="background:#fef3c7;color:#92400e">MEDIUM</span></td>
+              <td><code>CJ004</code></td>
+              <td>sample_pandas_wasteful.py:18</td>
+              <td>
+                <strong>Row-wise .apply(axis=1)</strong><br/>
+                <span class="muted">Row-wise `.apply(axis=1)` runs a Python callback per row and is often 5x–30x slower than vectorized code.</span>
+                <pre class="snippet">all_data[&quot;taxed&quot;] = all_data.apply(                 # CJ004: row-wise apply(axis=1)</pre>
+              </td>
+              <td>Rewrite using vectorized column math, `np.select()`, `np.where()`, or `.map()`.</td>
+            </tr>
+            <tr>
+              <td><span class="badge" style="background:#e0f2fe;color:#075985">LOW</span></td>
+              <td><code>CJ006</code></td>
+              <td>sample_pandas_wasteful.py:24</td>
+              <td>
+                <strong>String Concatenation in Loop</strong><br/>
+                <span class="muted">Repeated `+=` string concatenation inside a loop allocates a new string object each iteration (O(n^2) memory churn).</span>
+                <pre class="snippet">log += f&quot;{item},&quot;                               # CJ006: string += in loop</pre>
+              </td>
+              <td>Collect fragments in a list and combine once after the loop with `&#x27;&#x27;.join(parts)`.</td>
+            </tr></tbody>
+        </table>
+  </section>
+
+  <footer>CodeJoule v0.1 &middot; Built by Krish Patel &middot; ABES Engineering College, Ghaziabad</footer>
+</div>
+</body>
+</html>

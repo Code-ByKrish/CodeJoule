@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CodeJoule Report — demo_wasteful.py</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 28px; background: #f8fafc; color: #0f172a; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { background: #1b365d; color: #fff; padding: 22px 26px; border-radius: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { margin: 0 0 4px 0; font-size: 24px; letter-spacing: 0.2px; }
+  header p { margin: 0; font-size: 13px; opacity: 0.88; }
+  .score-pill { background: #fff; color: #0369a1; border-radius: 10px; padding: 10px 18px; text-align: center; min-width: 130px; }
+  .score-pill .num { font-size: 28px; font-weight: 800; line-height: 1; }
+  .score-pill .lbl { font-size: 11px; font-weight: 700; margin-top: 4px; letter-spacing: 0.5px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin-bottom: 16px; }
+  h2 { margin: 0 0 12px 0; font-size: 16px; color: #1b365d; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+  .stat .label { font-size: 11.5px; color: #475569; margin-bottom: 4px; }
+  .stat .val { font-size: 21px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #f1f5f9; color: #1e293b; font-size: 12px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .muted { color: #475569; font-size: 12px; }
+  .snippet { background: #0f172a; color: #e2e8f0; padding: 6px 8px; border-radius: 6px; font-size: 11.5px; overflow-x: auto; margin: 6px 0 0 0; }
+  .clean-box { background: #dcfce7; color: #166534; padding: 14px 16px; border-radius: 8px; font-weight: 600; }
+  footer { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CodeJoule — Pre-Run Energy-Waste Report</h1>
+      <p>Target: C:\Users\KRISH PATEL\OneDrive\Desktop\HSI\hsi\CodeJoule\demo_wasteful.py &nbsp;&middot;&nbsp; Generated: 2026-12-31 01:13 &nbsp;&middot;&nbsp; Static AST Analysis (100% Offline)</p>
+    </div>
+    <div class="score-pill">
+      <div class="num">18/100</div>
+      <div class="lbl">LOW WASTE</div>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Summary &amp; Indicative India-Grid Impact</h2>
+    <div class="grid">
+      <div class="stat"><div class="label">Findings (H / M / L)</div><div class="val">0 / 1 / 1</div></div>
+      <div class="stat"><div class="label">Est. Extra CPU / Run</div><div class="val">7.5 s</div></div>
+      <div class="stat"><div class="label">Est. CO&#8322; / 500 Runs</div><div class="val">0.0261 kg</div></div>
+      <div class="stat"><div class="label">Est. Power Cost / 500 Runs</div><div class="val">&#8377;0.29</div></div>
+    </div>
+    <p class="muted" style="margin:10px 0 0 0;">
+      <strong>Methodology note:</strong> Energy, CO&#8322;, and INR figures are heuristic pre-run estimates based on 35.0 W active draw,
+      India grid factor 0.716 kg CO&#8322;/kWh, and &#8377;8.0/kWh tariff. For post-run hardware measurements, pair with CodeCarbon or Eco2AI.
+    </p>
+  </section>
+
+  
+        <section class="card">
+          <h2>Measured Before / After Benchmark</h2>
+          <div class="grid">
+            <div class="stat"><div class="label">Wasteful Runtime</div><div class="val">480.2 ms</div></div>
+            <div class="stat"><div class="label">Optimized Runtime</div><div class="val" style="color:#15803d">20.9 ms</div></div>
+            <div class="stat"><div class="label">Measured Speedup</div><div class="val" style="color:#1b365d">22.9&times;</div></div>
+            <div class="stat"><div class="label">Peak Memory Change</div><div class="val" style="color:#15803d">-37.6%</div></div>
+          </div>
+        </section>
+
+  <section class="card">
+    <h2>Detected Anti-Patterns (2)</h2>
+    
+        <table>
+          <thead>
+            <tr><th>Severity</th><th>Rule</th><th>Location</th><th>Issue Detected</th><th>Recommended Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge" style="background:#fef3c7;color:#92400e">MEDIUM</span></td>
+              <td><code>CJ005</code></td>
+              <td>demo_wasteful.py:11</td>
+              <td>
+                <strong>Nested Loop Detected</strong><br/>
+                <span class="muted">Loop nesting depth is 2, risking O(n^2) CPU scaling and high energy draw on larger datasets.</span>
+                <pre class="snippet">for b in right:</pre>
+              </td>
+              <td>Use hash maps/sets (O(1) lookup), NumPy broadcasting, or Pandas merge/join instead of nested loops.</td>
+            </tr>
+            <tr>
+              <td><span class="badge" style="background:#e0f2fe;color:#075985">LOW</span></td>
+              <td><code>CJ006</code></td>
+              <td>demo_wasteful.py:17</td>
+              <td>
+                <strong>String Concatenation in Loop</strong><br/>
+                <span class="muted">Repeated `+=` string concatenation inside a loop allocates a new string object each iteration (O(n^2) memory churn).</span>
+                <pre class="snippet">report += f&quot;{i},&quot;</pre>
+              </td>
+              <td>Collect fragments in a list and combine once after the loop with `&#x27;&#x27;.join(parts)`.</td>
+            </tr></tbody>
+        </table>
+  </section>
+
+  <footer>CodeJoule v0.1 &middot; Built by Krish Patel &middot; ABES Engineering College, Ghaziabad</footer>
+</div>
+</body>
+</html>
